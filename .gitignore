@@ -1,0 +1,29 @@
+
+# Ambiente virtual
+.venv/
+venv/
+
+# Credenciais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Cache do Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Arquivos gerados
+outputs/
+downloads/
+*.mp3
+*.mp4
+*.webm
+*.wav
+
+# Configurações locais
+.vscode/
+.DS_Store
+Thumbs.db
