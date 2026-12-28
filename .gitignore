@@ -27,3 +27,5 @@ downloads/
 .vscode/
 .DS_Store
 Thumbs.db
+
+teste_youtube_gemini.py

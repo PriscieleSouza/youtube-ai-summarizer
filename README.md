@@ -1,119 +1,325 @@
 
-# YouTube AI Summarizer
+# 🎬 YouTube AI Summarizer
 
-## Sobre o projeto
+> Menos tempo assistindo. Mais informação.
 
-Aplicação desenvolvida em Python que utiliza Inteligência
-Artificial Generativa para analisar vídeos do YouTube e
-produzir resumos estruturados automaticamente.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google_Gemini-4285F4)
+![Tests](https://img.shields.io/badge/Tests-12%2F12-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.0-blue)
 
-O projeto surgiu com o objetivo de facilitar o aprendizado,
-a pesquisa e a extração de informações relevantes de vídeos.
+## 📌 Sobre o projeto
 
-## Funcionalidades
+O YouTube AI Summarizer é uma aplicação desenvolvida
+em Python que utiliza Inteligência Artificial Multimodal
+para analisar vídeos do YouTube e gerar resumos
+claros, objetivos e estruturados automaticamente.
 
-- Análise de vídeos a partir de uma URL.
-- Integração com a API do Google Gemini.
-- Geração de resumos estruturados em português.
-- Extração dos principais assuntos e aprendizados.
-- Processamento de áudio com FFmpeg.
-- Download de áudio com PyTubeFix.
-- Transcrição opcional, sujeita às restrições da API.
-- Exportação de resultados em Markdown e TXT.
-- Validação de URLs e tratamento de exceções.
-- Testes automatizados.
+A ferramenta busca reduzir o tempo necessário para
+extrair informações relevantes de conteúdos audiovisuais.
 
-## Tecnologias utilizadas
+Pode ser utilizada para analisar vídeos compatíveis de
+diferentes categorias, como podcasts, entrevistas,
+notícias, tecnologia, educação e negócios.
 
-- Python
-- Google Gemini API
-- Google GenAI SDK
-- PyTubeFix
-- FFmpeg
-- Unittest
-- Git e GitHub
+## 🎯 Problema identificado
 
-## Arquitetura
+A quantidade de informações disponíveis em vídeos
+dificulta a identificação dos assuntos mais relevantes,
+principalmente em conteúdos de longa duração.
 
-O sistema possui dois modos de processamento:
+O projeto propõe uma solução simples e intuitiva,
+permitindo que o usuário obtenha um resumo estruturado
+a partir da URL de um vídeo.
 
-1. Análise direta da URL utilizando Gemini.
-2. Download, processamento e transcrição do áudio.
+## ✨ Funcionalidades
 
-## Instalação
+- Análise de vídeos através de URLs do YouTube.
+- Processamento multimodal com Google Gemini.
+- Geração de resumos em português.
+- Identificação do tema principal.
+- Extração dos principais assuntos.
+- Organização dos aprendizados e conclusões.
+- Interface web personalizada com Streamlit.
+- Download do resumo em Markdown.
+- Validação de URLs.
+- Tratamento de exceções.
+- Controle de autorização do conteúdo.
+- Testes automatizados de frontend e backend.
 
-Crie um ambiente virtual:
+## 📸 Demonstração da aplicação
 
-    python -m venv .venv
+![Interface do YouTube AI Summarizer](assets/interface.png)
 
-Ative o ambiente no Windows:
+## 🖥️ Como funciona
 
-    .\.venv\Scripts\Activate.ps1
+1. O usuário insere a URL do vídeo.
+2. Confirma a autorização para processamento.
+3. A aplicação valida a URL.
+4. O Gemini analisa o conteúdo audiovisual.
+5. O resumo é apresentado na interface.
+6. O usuário pode baixar o resultado.
 
-Instale as dependências:
+## 🏗️ Arquitetura
 
-    python -m pip install -r requirements.txt
+```mermaid
+flowchart TD
+    A[Usuário] --> B[Interface Streamlit]
+    B --> C[Backend Python]
+    C --> D[Validação da URL]
+    D --> E[Engenharia de Prompts]
+    E --> F[Google Gemini API]
+    F --> G[Resumo estruturado]
+    G --> H[Exibição na interface]
+    H --> I[Download Markdown]
+```
 
-Instale o FFmpeg:
+A aplicação web utiliza a análise direta de vídeos
+por meio da API do Google Gemini.
 
-    winget install --id Gyan.FFmpeg -e
+O backend também disponibiliza, via terminal,
+uma estratégia alternativa de processamento de áudio
+com PyTubeFix e FFmpeg.
 
-Configure a variável de ambiente GEMINI_API_KEY
-com sua chave do Google AI Studio.
+## 🛠️ Tecnologias utilizadas
 
-Nunca compartilhe ou versione sua chave de API.
+| Tecnologia | Responsabilidade |
+|---|---|
+| Python | Desenvolvimento do backend |
+| Streamlit | Interface web |
+| Google Gemini | Inteligência Artificial Multimodal |
+| Google GenAI SDK | Comunicação com a API |
+| PyTubeFix | Download autorizado de áudio |
+| FFmpeg | Processamento e segmentação de áudio |
+| Prompt Engineering | Estruturação das respostas |
+| Unittest | Testes automatizados |
+| Streamlit AppTest | Testes de interface |
+| Mock | Simulação de serviços externos |
+| Git | Controle de versão |
+| GitHub | Versionamento e colaboração |
 
-## Como executar
+## 📁 Estrutura do projeto
 
-    python main.py
+```text
+youtube-ai-summarizer/
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── tests/
+│   ├── test_app.py
+│   └── test_main.py
+│
+├── app.py
+├── main.py
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-Informe a URL de um vídeo autorizado e selecione
-o modo de processamento.
+## ⚙️ Instalação
 
-Os resultados são armazenados na pasta outputs.
+### 1. Clonar o repositório
 
-## Testes automatizados
+```powershell
+git clone https://github.com/PriscieleSouza/youtube-ai-summarizer.git
+cd youtube-ai-summarizer
+```
 
-    python -m unittest discover -s tests -v
+### 2. Criar o ambiente virtual
 
-Resultado registrado no desenvolvimento:
-6 de 6 testes automatizados aprovados.
+```powershell
+python -m venv .venv
+```
 
-As chamadas à inteligência artificial são simuladas
-nos testes unitários para evitar consumo de cota.
+### 3. Ativar o ambiente virtual
 
-## Desafios técnicos
+Windows PowerShell:
 
-Durante o desenvolvimento, foram enfrentados:
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-- Erro HTTP 403 no download de áudio.
-- Erro 429 por falta de créditos da OpenAI.
+### 4. Instalar as dependências
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 5. Configurar a API do Gemini
+
+Obtenha uma chave de API no Google AI Studio:
+
+https://aistudio.google.com/
+
+Configure a variável de ambiente no PowerShell:
+
+```powershell
+$segredo = Read-Host "Gemini API key" -AsSecureString
+$env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $segredo).Password
+Remove-Variable segredo
+```
+
+A chave permanece disponível na sessão atual do terminal.
+
+Nunca compartilhe ou versione suas credenciais.
+
+O modelo padrão utilizado é `gemini-3.5-flash-lite`.
+
+### 6. Executar a interface web
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+python -m streamlit run app.py
+```
+
+Acesse o endereço informado pelo Streamlit,
+normalmente:
+
+http://localhost:8501
+
+## 💻 Execução pelo terminal
+
+Também é possível utilizar o backend diretamente:
+
+```powershell
+python main.py
+```
+
+O terminal disponibiliza dois modos:
+
+- Análise direta utilizando Gemini.
+- Download e processamento de áudio.
+
+Para utilizar o modo de áudio e executar toda a
+bateria de testes, instale também o FFmpeg:
+
+```powershell
+winget install --id Gyan.FFmpeg -e
+```
+
+Verifique a instalação:
+
+```powershell
+ffmpeg -version
+```
+
+## 🧪 Qualidade e testes
+
+O projeto utiliza testes manuais e automatizados
+para validar o comportamento da aplicação.
+
+### Resultados registrados em 28/12/2026
+
+| Categoria | Aprovados | Total |
+|---|---:|---:|
+| Testes manuais | 8 | 8 |
+| Testes automatizados do frontend | 6 | 6 |
+| Testes automatizados do backend | 6 | 6 |
+| Total de casos | 20 | 20 |
+
+- Taxa de aprovação registrada: 100%.
+- Tempo da bateria automatizada: 3,255 segundos.
+- Falhas registradas nessa execução: 0.
+
+### Executar os testes
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### Cenários validados
+
+- Geração de resumo.
+- Validação de URL.
+- Campo vazio.
+- Ausência de autorização.
+- Ausência de chave de API.
+- Nova análise.
+- Conversão de áudio.
+- Transcrição simulada.
+- Salvamento de arquivos.
+- Download do resumo.
+
+As chamadas à IA são simuladas nos testes
+automatizados com mocks, evitando o consumo
+desnecessário de recursos da API.
+
+## 📊 Validação prática
+
+Durante o desenvolvimento, a aplicação processou
+com sucesso um podcast de 1 hora e 45 minutos,
+gerando um resumo pela interface web.
+
+O resultado demonstra a viabilidade do processamento
+de vídeos longos nesse cenário específico.
+
+O tempo de resposta dessa análise não foi medido.
+
+## 🔐 Segurança e boas práticas
+
+- Credenciais armazenadas em variáveis de ambiente.
+- Validação de URLs HTTPS do YouTube.
+- Exclusão de arquivos sensíveis do versionamento.
+- Confirmação de autorização antes do processamento.
+- Tratamento de erros e limites da API.
+- Instruções para reduzir respostas inventadas.
+- Separação entre frontend e backend.
+- Desenvolvimento com branches e Pull Requests.
+
+## 🚧 Desafios técnicos
+
+Durante o desenvolvimento foram enfrentados desafios
+relacionados a:
+
+- Erros HTTP 403 no download de áudio.
+- Limites de utilização de APIs.
 - Migração da OpenAI para Google Gemini.
-- Adaptação dos testes unitários e Mocks.
-- Tratamento de bloqueios de transcrição da API.
+- Integração do frontend com o backend.
+- Restrições de transcrição.
+- Processamento de vídeos longos.
+- Desenvolvimento de testes com serviços simulados.
 
-Esses desafios motivaram a criação de uma arquitetura
-com duas estratégias de processamento.
+Esses desafios contribuíram para a evolução da
+arquitetura e da qualidade do projeto.
 
-## Limitações
+## ⚠️ Limitações conhecidas
 
-- O download pelo PyTubeFix pode apresentar instabilidade.
-- A API do Gemini possui limites de utilização.
-- A transcrição integral pode ser bloqueada.
-- A qualidade dos resumos ainda requer avaliação sistemática.
+- A aplicação depende da disponibilidade da API Gemini.
+- A utilização está sujeita às cotas da API.
+- Vídeos longos podem apresentar maior latência.
+- Nem todos os vídeos estarão disponíveis para análise.
+- O modo alternativo com PyTubeFix pode ser instável.
+- O modo de áudio possui limite de 60 minutos.
+- Transcrições integrais podem ser bloqueadas pela API.
+- A precisão semântica dos resumos ainda não foi
+  avaliada sistematicamente.
+- As informações geradas devem ser verificadas na
+  fonte original.
 
-## Próximas melhorias
+## 🚀 Melhorias futuras
 
-- Interface gráfica com Streamlit.
-- Métricas de latência e consumo de tokens.
-- Avaliação da qualidade das respostas.
-- Monitoramento de alucinações.
 - Automação de testes com GitHub Actions.
+- Monitoramento interno de desempenho.
+- Avaliação sistemática da qualidade dos resumos.
+- Observabilidade de modelos de linguagem.
 - Implementação de práticas de LLMOps.
+- Otimização do processamento de vídeos longos.
 
-## Autora
+As melhorias técnicas serão desenvolvidas sem
+comprometer a simplicidade da experiência do usuário.
 
-Prisciele Vitória de Souza
+## 👩‍💻 Autora
 
-Projeto de portfólio em Inteligência Artificial,
-Engenharia de Software e IA Generativa.
+**Prisciele Vitória de Souza**
+
+Estudante de Análise e Desenvolvimento de Sistemas,
+com experiência em projetos de Inteligência Artificial,
+Análise de Dados e LLMOps.
+
+GitHub:
+https://github.com/PriscieleSouza
+
+Projeto desenvolvido para portfólio profissional
+em Inteligência Artificial e Engenharia de Software.
