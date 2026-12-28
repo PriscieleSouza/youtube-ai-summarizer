@@ -180,8 +180,9 @@ if analisar:
             """
 
             with st.spinner(
-                "Analisando o vídeo e preparando seu resumo..."
-            ):
+    "Analisando o vídeo. Vídeos longos podem levar "
+    "mais tempo para serem processados..."
+):
 
                 resumo = analisar_video_direto(
                     client,
