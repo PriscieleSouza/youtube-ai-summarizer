@@ -1,3 +1,4 @@
 pytubefix
 ffmpeg-python
-openai
+google-genai
+streamlit
