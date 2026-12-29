@@ -18,22 +18,11 @@ class TestInterface(unittest.TestCase):
 
     def setUp(self):
 
-        # Simula uma chave de API
-        ambiente = patch.dict(
-            os.environ,
-            {"GEMINI_API_KEY": "chave-ficticia"}
-        )
-
-        ambiente.start()
-        self.addCleanup(ambiente.stop)
-
-        # Impede a criação de um cliente real
         cliente = patch("google.genai.Client")
 
         self.cliente_mock = cliente.start()
         self.addCleanup(cliente.stop)
 
-        # Simula a resposta da inteligência artificial
         analise = patch(
             "main.analisar_video_direto",
             return_value=RESUMO_TESTE
@@ -42,7 +31,6 @@ class TestInterface(unittest.TestCase):
         self.analise_mock = analise.start()
         self.addCleanup(analise.stop)
 
-        # Inicializa a interface
         self.app = AppTest.from_file(
             str(APP_PATH),
             default_timeout=15
@@ -50,9 +38,21 @@ class TestInterface(unittest.TestCase):
 
         self.assertEqual(len(self.app.exception), 0)
 
-    def enviar_formulario(self, url, autorizado=True):
+    def enviar_formulario(
+        self,
+        url,
+        autorizado=True,
+        chave="chave-ficticia"
+    ):
 
-        self.app.text_input[0].set_value(url)
+        if self.app.radio[0].value != "Análise real":
+            self.app.radio[0].set_value(
+                "Análise real"
+            ).run()
+
+        self.app.text_input[0].set_value(chave)
+
+        self.app.text_input[1].set_value(url)
 
         self.app.checkbox[0].set_value(autorizado)
 
@@ -104,19 +104,25 @@ class TestInterface(unittest.TestCase):
 
         self.analise_mock.assert_not_called()
 
-    # TESTE 4: CHAVE NÃO CONFIGURADA
+    # TESTE 4: SEM CHAVE INDIVIDUAL
 
     def test_sem_chave_api(self):
 
-        os.environ.pop("GEMINI_API_KEY", None)
-
-        self.enviar_formulario(URL_VALIDA)
+        with patch.dict(
+            os.environ,
+            {"GEMINI_API_KEY": "chave-servidor-ficticia"}
+        ):
+            self.enviar_formulario(
+                URL_VALIDA,
+                chave=""
+            )
 
         self.assertEqual(
             self.app.error[0].value,
-            "Configure a chave GEMINI_API_KEY."
+            "Informe sua chave da API Gemini."
         )
 
+        self.cliente_mock.assert_not_called()
         self.analise_mock.assert_not_called()
 
     # TESTE 5: GERAÇÃO DE RESUMO
@@ -135,11 +141,9 @@ class TestInterface(unittest.TestCase):
             RESUMO_TESTE
         )
 
-        self.assertTrue(
-            any(
-                RESUMO_TESTE in elemento.value
-                for elemento in self.app.markdown
-            )
+        self.cliente_mock.assert_called_once_with(
+            api_key="chave-ficticia",
+            vertexai=False
         )
 
         self.analise_mock.assert_called_once()
@@ -167,6 +171,44 @@ class TestInterface(unittest.TestCase):
             self.analise_mock.call_count,
             2
         )
+
+    # TESTE 7: DEMONSTRAÇÃO SEM API
+
+    def test_demonstracao_sem_api(self):
+
+        self.assertEqual(
+            self.app.radio[0].value,
+            "Demonstração"
+        )
+
+        self.assertTrue(
+            any(
+                "match case" in elemento.value
+                for elemento in self.app.markdown
+            )
+        )
+
+        self.assertEqual(len(self.app.text_input), 0)
+
+        self.cliente_mock.assert_not_called()
+        self.analise_mock.assert_not_called()
+
+    # TESTE 8: RETORNO AO MODO DEMONSTRAÇÃO
+
+    def test_retorno_demonstracao(self):
+
+        self.enviar_formulario(URL_VALIDA)
+
+        self.app.radio[0].set_value(
+            "Demonstração"
+        ).run()
+
+        self.assertEqual(len(self.app.exception), 0)
+
+        self.assertEqual(len(self.app.text_input), 0)
+
+        self.cliente_mock.assert_called_once()
+        self.analise_mock.assert_called_once()
 
 
 if __name__ == "__main__":

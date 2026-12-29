@@ -323,3 +323,57 @@ https://github.com/PriscieleSouza
 
 Projeto desenvolvido para portfólio profissional
 em Inteligência Artificial e Engenharia de Software.
+
+
+## Novidades da versão v2.1.0
+
+### Deploy em Cloud Computing
+
+A aplicação foi hospedada no Streamlit Community Cloud,
+permitindo acesso remoto sem necessidade de execução local.
+
+### Modo demonstração
+
+- Exibição de um resumo previamente gerado pela IA.
+- Acesso sem necessidade de chave da API.
+- Nenhum consumo de tokens do Gemini.
+- Download do resumo em Markdown.
+
+### Modo análise real
+
+- Processamento de novos vídeos do YouTube.
+- Utilização da chave individual do visitante.
+- Campo de credencial com ocultação visual.
+- Utilização da cota de API do próprio usuário.
+
+### Segurança
+
+- Remoção do uso automático da chave do servidor na interface.
+- Proteção do arquivo .streamlit/secrets.toml no .gitignore.
+- Validação de entradas e tratamento de exceções.
+- Credenciais não versionadas no GitHub.
+
+### Resultados dos testes — 29/12/2026
+
+| Categoria | Aprovados | Total |
+|---|---:|---:|
+| Testes automatizados de frontend | 8 | 8 |
+| Testes automatizados de backend | 6 | 6 |
+| Testes manuais | 8 | 8 |
+| Total | 22 | 22 |
+
+- Taxa de aprovação nos cenários testados: 100%.
+- Tempo da bateria automatizada: 4,263 segundos.
+- Falhas registradas: 0.
+
+Os testes de integração com a IA utilizam mocks.
+Os resultados não representam uma auditoria completa
+de segurança ou uma avaliação da precisão semântica.
+
+### Tecnologias adicionais
+
+- Streamlit Community Cloud
+- Cloud Deployment
+- Secrets Management
+- Testes de regressão
+

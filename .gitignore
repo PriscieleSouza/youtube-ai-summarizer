@@ -29,3 +29,6 @@ downloads/
 Thumbs.db
 
 teste_youtube_gemini.py
+
+# Credenciais do Streamlit
+.streamlit/secrets.toml

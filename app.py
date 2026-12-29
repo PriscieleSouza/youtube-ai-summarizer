@@ -1,6 +1,6 @@
 ﻿
-import os
 import streamlit as st
+from pathlib import Path
 from google import genai
 
 from main import validar_url, analisar_video_direto
@@ -67,7 +67,7 @@ st.markdown("""
 
 st.markdown("### 🎬 YouTube AI Summarizer")
 
-st.caption("Versão 2.0")
+st.caption("Versão 2.1.0")
 
 st.divider()
 
@@ -80,12 +80,90 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
+# ==========================================
+# MODO DE UTILIZAÇÃO
+# ==========================================
+
+modo = st.radio(
+    "Escolha como deseja utilizar a aplicação:",
+    ["Demonstração", "Análise real"],
+    horizontal=True
+)
+
+if modo == "Demonstração":
+
+    st.subheader("🎬 Conheça a aplicação")
+
+    st.info(
+        "Este é um resumo previamente gerado pela IA. "
+        "A demonstração não consome créditos da API."
+    )
+
+    caminho_demo = (
+        Path(__file__).resolve().parent
+        / "examples"
+        / "resumo_demo.md"
+    )
+
+    if caminho_demo.exists():
+
+        resumo_demo = caminho_demo.read_text(
+            encoding="utf-8"
+        )
+
+        with st.container(border=True):
+
+            st.markdown(resumo_demo)
+
+            st.download_button(
+                label="📥 Baixar resumo de exemplo",
+                data=resumo_demo.encode("utf-8"),
+                file_name="resumo_demo.md",
+                mime="text/markdown",
+                use_container_width=True
+            )
+
+        st.caption(
+            "Conteúdo gerado por IA. "
+            "Confira as informações no vídeo original."
+        )
+
+    else:
+        st.warning("Exemplo indisponível.")
+
+    st.divider()
+
+    st.caption(
+        "Desenvolvido por Prisciele Vitória · "
+        "Python · Streamlit · Gemini AI"
+    )
+
+    st.stop()
+
+
 
 # ==========================================
 # FORMULÁRIO
 # ==========================================
 
 with st.form("formulario_video"):
+    
+    api_key = st.text_input(
+        "Sua chave da API Gemini",
+        type="password",
+        placeholder="Insira sua chave pessoal"
+    )
+
+    st.caption(
+        "Sua chave será utilizada para realizar a análise. "
+        "Cada usuário utiliza sua própria cota da API."
+    )
+
+    st.markdown(
+        "[Obtenha sua chave no Google AI Studio]"
+        "(https://aistudio.google.com/api-keys)"
+    )
+
 
     st.subheader("Analise um vídeo")
 
@@ -152,9 +230,9 @@ if analisar:
 
         st.warning("Confirme a autorização.")
 
-    elif not os.getenv("GEMINI_API_KEY"):
+    elif not api_key.strip():
 
-        st.error("Configure a chave GEMINI_API_KEY.")
+        st.error("Informe sua chave da API Gemini.")
 
     else:
 
@@ -163,7 +241,7 @@ if analisar:
             url_validada, video_id = validar_url(url)
 
             client = genai.Client(
-                api_key=os.environ["GEMINI_API_KEY"],
+                api_key=api_key.strip(),
                 vertexai=False
             )
 
