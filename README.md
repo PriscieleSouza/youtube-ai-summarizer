@@ -3,11 +3,46 @@
 
 > Menos tempo assistindo. Mais informação.
 
+
+[![Testar aplicação](https://img.shields.io/badge/Streamlit-Testar_aplicação-FF4B4B?logo=streamlit&logoColor=white)](https://prisciele-youtube-ai-summarizer.streamlit.app/)
+
+## Aplicação online
+
+Acesse: https://prisciele-youtube-ai-summarizer.streamlit.app/
+
+- Modo demonstração: gratuito, sem necessidade de chave da API.
+- Modo análise real: utilize sua própria chave do Google Gemini.
+- Não é necessário instalar Python ou executar comandos no terminal.
+
+
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Google_Gemini-4285F4)
-![Tests](https://img.shields.io/badge/Tests-12%2F12-brightgreen)
-![Version](https://img.shields.io/badge/Version-2.0-blue)
+![Tests](https://img.shields.io/badge/Tests-14%2F14-brightgreen)
+![Version](https://img.shields.io/badge/Version-2.1.0-blue)
+
+
+## 🌐 Aplicação online
+
+[![Testar aplicação](https://img.shields.io/badge/Streamlit-Testar_aplicação-FF4B4B?logo=streamlit&logoColor=white)](https://prisciele-youtube-ai-summarizer.streamlit.app/)
+
+A aplicação está hospedada no Streamlit Community Cloud.
+
+### Modos de utilização
+
+- **Demonstração:** visualize e baixe um resumo previamente
+  gerado, sem necessidade de chave ou consumo da API.
+- **Análise real:** utilize sua própria chave do Google
+  Gemini para analisar novos vídeos do YouTube.
+
+Não é necessário instalar Python ou executar comandos
+no terminal para acessar a versão online.
+
+A chave informada no modo de análise real é processada
+pelo servidor da aplicação. Cada visitante utiliza
+sua própria cota da API.
+
+**Acesse:** https://prisciele-youtube-ai-summarizer.streamlit.app/
 
 ## 📌 Sobre o projeto
 
