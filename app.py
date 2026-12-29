@@ -98,6 +98,12 @@ with st.form("formulario_video"):
         placeholder="https://www.youtube.com/watch?v=..."
     )
 
+    st.info(
+    "O tempo de processamento varia conforme a duração "
+    "do vídeo. Vídeos mais longos podem demorar alguns "
+    "minutos para gerar o resumo.",
+    icon="ℹ️"
+)
     autorizacao = st.checkbox(
         "Tenho autorização para processar este conteúdo."
     )
